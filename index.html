@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Extract the first selectable word from PDF files and export the results to Excel."
+    />
+    <title>PDF First Word Extractor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="file-spreadsheet"></i>
+          </span>
+          <div>
+            <p class="eyebrow">Browser PDF to Excel</p>
+            <h1>First Word Extractor</h1>
+          </div>
+        </div>
+        <div class="privacy-note">
+          <i data-lucide="shield-check"></i>
+          <span>Runs in your browser</span>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="PDF first word extractor">
+        <section class="control-panel" aria-labelledby="upload-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Input</p>
+              <h2 id="upload-title">Files</h2>
+            </div>
+            <span class="count-pill" id="fileCountPill">0 selected</span>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input
+              id="fileInput"
+              type="file"
+              accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed"
+              multiple
+            />
+            <span class="drop-icon" aria-hidden="true">
+              <i data-lucide="upload-cloud"></i>
+            </span>
+            <span class="drop-title">Drop PDFs or ZIP files</span>
+            <span class="drop-copy">Single files, batches, and ZIPs with PDFs are supported.</span>
+            <span class="drop-action">Choose files</span>
+          </label>
+
+          <div class="action-row" aria-label="File actions">
+            <button class="button primary" id="processButton" type="button" disabled>
+              <i data-lucide="scan-text"></i>
+              <span>Extract Words</span>
+            </button>
+            <button class="button" id="downloadButton" type="button" disabled>
+              <i data-lucide="download"></i>
+              <span>Download Excel</span>
+            </button>
+            <button class="button ghost" id="clearButton" type="button" disabled>
+              <i data-lucide="trash-2"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div class="progress-block" aria-live="polite">
+            <div class="progress-label">
+              <span id="progressText">Ready</span>
+              <span id="progressCount">0 / 0</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="summary-grid" aria-label="Batch summary">
+            <div class="summary-item">
+              <span class="summary-value" id="summaryPdfs">0</span>
+              <span class="summary-label">PDFs</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-value" id="summaryDone">0</span>
+              <span class="summary-label">Done</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-value" id="summaryIssues">0</span>
+              <span class="summary-label">Issues</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-panel" aria-labelledby="results-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Output</p>
+              <h2 id="results-title">Results</h2>
+            </div>
+            <button class="icon-button" id="copyButton" type="button" title="Copy results" disabled>
+              <i data-lucide="copy"></i>
+            </button>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <i data-lucide="file-text"></i>
+            <p>No files selected</p>
+          </div>
+
+          <div class="table-wrap" id="tableWrap" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">PDF</th>
+                  <th scope="col">First Word</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="./vendor/jszip/jszip.min.js"></script>
+    <script src="./vendor/lucide/lucide.min.js"></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

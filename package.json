@@ -1,0 +1,13 @@
+{
+  "name": "pdf-first-word-extractor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/local-server.mjs",
+    "build": "node scripts/verify-static.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
